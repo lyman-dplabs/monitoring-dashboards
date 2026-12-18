@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CubeNet · Pharos Mainnet monitoring</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 36 38" width="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M18 2 33 10.5 18 19 3 10.5ZM3 11v16l15 9 15-9V11M18 19v17"/><path d="m3 19 15 9 15-9" opacity=".55"/></svg>
+    CubeNet <span>Pharos Mainnet</span>
+  </div>
+  <nav>
+    <select id="snapshot" aria-label="Snapshot time"><option value="">Latest snapshot</option></select>
+    <button id="refresh" title="Refresh" aria-label="Refresh">↻</button>
+    <a id="external" href="https://grafana.example.invalid/d/cubenet-overview" target="_blank" rel="noopener">Grafana ↗</a>
+    <button id="fullscreen" hidden>Full screen</button>
+  </nav>
+</header>
+<section class="status">
+  <span id="stamp">Loading snapshot…</span><span id="collection"></span>
+</section>
+<div id="warning" role="alert" hidden></div>
+<section class="stats">
+  <div>Nodes<strong id="nodes">—</strong></div>
+  <div>Links<strong id="total">—</strong></div>
+  <div>Measured<strong id="measured">—</strong></div>
+  <div>Latency P50<strong id="p50">—</strong></div>
+  <div>Latency P95<strong id="p95">—</strong></div>
+</section>
+<main>
+  <section class="map">
+    <div class="bar">
+      <h2>Topology <small id="count"></small></h2>
+      <select id="observer" aria-label="Observer"><option value="">All observers</option></select>
+      <select id="measure" aria-label="Latency filter">
+        <option value="">All links</option><option value="has">Measured</option><option value="none">Unmeasured</option>
+        <option value="0">Under 50 ms</option><option value="1">50 to &lt;150 ms</option><option value="2">≥ 150 ms</option>
+      </select>
+    </div>
+    <div class="stage">
+      <canvas id="graph" aria-label="Topology map, Select a pair using search or the link table"></canvas>
+      <div id="hover" hidden></div>
+      <div id="empty" hidden></div>
+      <div class="tools">
+        <button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button>
+        <button id="fit" aria-label="Fit" title="Fit">⊡</button>
+      </div>
+      <span class="help">Drag to pan · Scroll to zoom · Click for neighbors</span>
+    </div>
+    <div class="legend"><span style="--c:var(--low)">&lt;50 ms</span><span style="--c:var(--mid)">50–&lt;150 ms</span><span style="--c:var(--high)">≥150 ms</span><span style="--c:var(--none)">Unmeasured</span></div>
+  </section>
+  <aside>
+    <div class="bar"><h2>Link latency</h2><button id="clear">Clear</button></div>
+    <div class="search">
+      <label>A<input id="from" placeholder="Node ID or alias" autocomplete="off" aria-label="Node A"><button aria-label="Clear node A">×</button></label>
+      <label>B<input id="to" placeholder="Peer ID or alias" autocomplete="off" aria-label="Node B"><button aria-label="Clear node B">×</button></label>
+      <div id="results" hidden></div>
+    </div>
+    <div id="detail" hidden>
+      <div id="identity"></div>
+      <div id="pair" hidden>
+        <div class="line"><strong id="current"></strong>
+          <select id="hours" aria-label="Time range"><option value="1">Last 1 h</option><option value="24" selected>Last 24 h</option><option value="168">Last 7 days</option></select>
+        </div>
+        <div id="evidence"></div>
+        <canvas id="trend" aria-label="Latency through the selected snapshot"></canvas>
+        <div id="reading"></div>
+      </div>
+    </div>
+    <div class="listbar"><h3 id="listTitle">All links</h3>
+      <select id="sort" aria-label="Sort links"><option value="desc">Highest first</option><option value="asc">Lowest first</option></select>
+    </div>
+    <div class="table"><div class="columns"><span>Node A</span><span>Node B</span><span>Latency (ms)</span></div><div id="rows"></div></div>
+    <div class="pager"><button id="prev" aria-label="Previous">‹</button><span id="page"></span><button id="next" aria-label="Next">›</button></div>
+  </aside>
+</main>
+<footer>Routes do not prove live connections. Percentiles use measured links only. Observer filters retain merged latency. Layout is schematic.</footer>
+</body>
+</html>

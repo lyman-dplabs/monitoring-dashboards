@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!backend.py
+!relay.py
+!schema.sql
+!web/
+!web/index.html
+!web/app.js
+!web/style.css
