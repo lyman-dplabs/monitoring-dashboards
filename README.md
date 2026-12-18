@@ -9,6 +9,8 @@ Deploy either directory independently with an existing Prometheus and Grafana. S
 
 The map runs as a separate authenticated site linked from Grafana. All panels use built-in visualization types. No public ingress, additional Grafana instance or new Prometheus server is required. Keep target addresses, host keys, credentials, node IDs and snapshots outside the repository.
 
+[Deployment guide in Simplified Chinese](docs/deployment.zh-CN.md)
+
 ## Release checklist
 
 1. Run the checks below on Python 3.12 and Node.js. Render private settings in an ephemeral staging directory.
