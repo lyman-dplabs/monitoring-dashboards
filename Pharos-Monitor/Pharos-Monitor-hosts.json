@@ -1,8 +1,8 @@
 {
   "uid": "backup-prod-hosts",
-  "title": "Backup | Host resources",
+  "title": "Pharos-Monitor | Host resources",
   "tags": [
-    "backup",
+    "Pharos-Monitor",
     "production"
   ],
   "schemaVersion": 39,
