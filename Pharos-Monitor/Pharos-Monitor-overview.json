@@ -1,10 +1,10 @@
 {
   "uid": "backup-prod-overview",
-  "title": "Backup | Production overview",
+  "title": "Pharos-Monitor | Production overview",
   "schemaVersion": 39,
   "description": "Production scrape health, shard progress, RPC calls and alert delivery. Missing samples leave gaps.",
   "tags": [
-    "backup",
+    "Pharos-Monitor",
     "production"
   ],
   "timezone": "browser",
